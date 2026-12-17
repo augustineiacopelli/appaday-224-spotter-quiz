@@ -1,0 +1,42 @@
+const vm=require('vm'),fs=require('fs'),path=require('path'),assert=require('assert');
+const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+const src=html.match(/<script id="SQ_CORE">([\s\S]*?)<\/script>/)[1];
+const c={};vm.createContext(c);vm.runInContext(src+';this.SQ=SQ',c);const SQ=c.SQ;
+let n=0;const t=(name,ok)=>{assert(ok,name);n++;console.log('ok',name);};
+const ascii=s=>/^[\x00-\x7f]*$/.test(s);
+t('12 features',SQ.FEATURES.length===12);
+SQ.FEATURES.forEach(f=>{
+  const s=f.svg();
+  t(f.id+' svg',/^<svg [^>]*viewBox="0 0 320 200"/.test(s)&&s.endsWith('</svg>')&&(s.match(/<svg/g)||[]).length===1);
+  t(f.id+' text',['look','where','why','tip','name'].every(k=>f[k]&&f[k].length>10||k==='name'&&f.name)&&['high','watch','low'].includes(f.danger));
+  t(f.id+' lookalikes exist',f.lookalikes.every(id=>SQ.BYID[id]&&id!==f.id));
+  t(f.id+' look does not give name away',!(f.look+' '+f.where).toLowerCase().includes(f.name.toLowerCase()));
+});
+t('pairs have tells and ids',SQ.PAIRS.length===8&&SQ.PAIRS.every(p=>p.tell&&(SQ.BYID[p.a])&&(SQ.BYID[p.b]||p.b==='rainshaft')));
+const r=SQ.makeRound(SQ.seededRng(42),'mixed',{});
+t('10 questions',r.length===10);
+t('no dup targets',new Set(r.map(q=>q.target)).size===10);
+t('choices ok',r.every(q=>new Set(q.choices).size===q.choices.length&&q.choices.includes(q.answer)&&q.choices.length===(q.type==='pair'?2:4)));
+t('all three types appear over seeds',(()=>{const s=new Set();for(let i=1;i<30;i++)SQ.makeRound(SQ.seededRng(i),'mixed',{}).forEach(q=>s.add(q.type));return s.size===3;})());
+const d=SQ.makeRound(SQ.seededRng(7),'drill',{});
+t('drill pair only',d.length===10&&d.every(q=>q.type==='pair'&&q.tell&&q.choices.length===2&&q.choices.includes(q.answer)));
+t('drill unique items',new Set(d.map(q=>q.target+q.choices.join())).size===10);
+const heavy={hail:{seen:10,right:0,lastMiss:10,recent:[0,0,0]}};
+let withHeavy=0,base=0;
+for(let i=1;i<=500;i++){
+  if(SQ.makeRound(SQ.seededRng(i),'mixed',heavy).slice(0,3).some(q=>q.target==='hail'))withHeavy++;
+  if(SQ.makeRound(SQ.seededRng(i),'mixed',{}).slice(0,3).some(q=>q.target==='hail'))base++;
+}
+t('weighting favors missed feature ('+base+' vs '+withHeavy+')',withHeavy>base*1.15);
+let st={};st=SQ.updateStats(st,'wall',false);st=SQ.updateStats(st,'wall',true);st=SQ.updateStats(st,'shelf',false);st=SQ.updateStats(st,'scud',true);
+st=SQ.updateStats(st,'roll',true);st=SQ.updateStats(st,'roll',true);st=SQ.updateStats(st,'roll',false);
+t('stats counts',st.wall.seen===2&&st.wall.right===1&&st.wall.lastMiss===1&&st.scud.right===1);
+t('missedDeck order and filter',JSON.stringify(SQ.missedDeck(st))===JSON.stringify(['shelf','wall','roll']));
+t('updateStats pure',SQ.updateStats({},'x',true)!==undefined&&Object.keys(SQ.updateStats({},'wall',true)).join()==='wall');
+const rv=SQ.makeRound(SQ.seededRng(3),'review',st);
+t('review from deck',rv.length===3&&rv.every(q=>['shelf','wall','roll'].includes(q.target)));
+t('review empty',SQ.makeRound(SQ.seededRng(3),'review',{}).length===0);
+t('score',JSON.stringify(SQ.score([{ok:true},{ok:false},{ok:true},{ok:true}]))==='{"correct":3,"total":4,"pct":75}'&&SQ.score([]).pct===0);
+t('deterministic',JSON.stringify(SQ.makeRound(SQ.seededRng(9),'mixed',{}))===JSON.stringify(SQ.makeRound(SQ.seededRng(9),'mixed',{})));
+t('ascii core',ascii(src)&&ascii(html));
+console.log(n+' checks passed');

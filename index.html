@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="apple-touch-icon" href="https://augustineiacopelli.github.io/appaday/icons/225.png">
+<meta name="apple-mobile-web-app-title" content="SpotterQuiz">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="https://augustineiacopelli.github.io/appaday/manifests/225.webmanifest">
+<script src="https://augustineiacopelli.github.io/appaday/save.js" defer></script>
+<title>Spotter Quiz | AppADay 225</title>
+<meta name="description" content="Learn to read a storm like a trained spotter. Study twelve hand-drawn storm features, then take quick quizzes and look-alike drills. Tracks what you miss and keeps a safety card handy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141b22;--surface:#1e2833;--surface2:#273342;--line:#33424f;--text:#e8eef2;--muted:#a3b3be;--accent:#1F7A8C;--accent-text:#7fd0e0;--amber:#E0A030;--slate:#2F3B48;--good:#2e8b57;--bad:#c0504d;
+--head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.5;overflow-x:hidden}
+a{color:var(--accent-text)}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{margin:0;font-family:var(--head);line-height:1.1;letter-spacing:.02em}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 1rem}
+header.top{position:sticky;top:0;z-index:20;background:rgba(20,27,34,.96);border-bottom:2px solid var(--accent);padding-top:env(safe-area-inset-top)}
+.row1{display:flex;align-items:center;gap:.5rem;min-height:50px}
+.back{color:var(--muted);text-decoration:none;font-size:.85rem;min-height:44px;display:inline-flex;align-items:center}
+.brand{flex:1;min-width:0;font-family:var(--head);font-weight:700;font-size:1.6rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b{color:var(--amber)}
+.iconbtn{width:44px;height:44px;border:0;background:transparent;border-radius:12px;color:var(--muted);display:inline-flex;align-items:center;justify-content:center}
+.iconbtn:hover{background:var(--surface)}
+.tabs{display:flex;gap:.3rem;padding-bottom:.5rem}
+.tab{flex:1;min-width:0;min-height:44px;padding:0 .2rem;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:600;font-size:.85rem}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+main{flex:1;padding:1rem 0 1.5rem}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);background:var(--surface);border-radius:14px;overflow:hidden;min-height:44px}
+.card svg,.art svg{display:block;width:100%;height:auto;aspect-ratio:8/5}
+.card .meta{padding:.5rem .65rem .65rem;display:flex;flex-direction:column;gap:.3rem}
+.card .nm{font-family:var(--head);font-weight:700;font-size:1.2rem}
+.chip{align-self:flex-start;font-size:.72rem;font-weight:700;padding:.1rem .55rem;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+.chip.high{background:#5a2321;color:#ffb4b0}.chip.watch{background:#5a4210;color:#f6cd7a}.chip.low{background:#1f4a54;color:#9fe0ee}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem;margin-bottom:.8rem}
+.art{border-radius:12px;overflow:hidden;margin-bottom:.8rem;border:1px solid var(--line)}
+.panel h2{font-size:1.6rem;margin-bottom:.4rem}
+.panel h3{font-size:1.05rem;color:var(--amber);margin:.8rem 0 .15rem;text-transform:uppercase}
+.panel p{margin:0}
+.btn{min-height:48px;padding:0 1.1rem;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-text)}
+.btn:disabled{opacity:.45;cursor:default}
+.btnrow{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+.lks{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem}
+.lk{min-height:44px;padding:0 .9rem;border-radius:22px;border:1px solid var(--line);background:var(--surface2);color:var(--accent-text);font-weight:600}
+.dots{display:flex;gap:.35rem;margin-bottom:.7rem}
+.dot{flex:1;height:8px;border-radius:4px;background:var(--surface2)}
+.dot.cur{background:var(--accent)}.dot.ok{background:var(--good)}.dot.no{background:var(--bad)}
+.q{font-size:1.1rem;font-weight:600;margin:.2rem 0 .7rem}
+.qtext{background:var(--surface2);border-radius:12px;padding:.9rem;margin-bottom:.8rem}
+.answers{display:grid;gap:.5rem}
+.ans{min-height:52px;padding:.5rem .9rem;border-radius:12px;border:2px solid var(--line);background:var(--surface);text-align:left;font-weight:600}
+.ans.good{border-color:var(--good);background:#16372a}.ans.bad{border-color:var(--bad);background:#40201f}
+.fb{margin-top:.8rem;border-radius:12px;padding:.8rem .9rem;background:var(--surface2);border-left:5px solid var(--line)}
+.fb.good{border-left-color:var(--good)}.fb.bad{border-left-color:var(--bad)}
+.fb b{display:block;margin-bottom:.2rem}
+.big{font-family:var(--head);font-size:3.2rem;font-weight:700;color:var(--amber)}
+.bar{display:flex;align-items:center;gap:.6rem;margin:.35rem 0;font-size:.9rem}
+.bar .lab{width:7.5rem;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .tr{flex:1;height:10px;border-radius:5px;background:var(--surface2);overflow:hidden}
+.bar .fill{height:100%;background:var(--accent)}
+.bar .pc{width:2.6rem;text-align:right;color:var(--muted)}
+ul.tight{margin:.3rem 0 0;padding-left:1.2rem}ul.tight li{margin:.2rem 0}
+.note{color:var(--muted);font-size:.85rem}
+footer{border-top:1px solid var(--line);padding:1rem 0 calc(1rem + env(safe-area-inset-bottom));color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:1rem;z-index:50}
+.modal.open{display:flex}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:16px;width:100%;max-width:440px;max-height:90dvh;overflow:auto;padding:1.1rem}
+.sheet h2{font-size:1.7rem;margin-bottom:.6rem}
+.sheet label.row{display:flex;align-items:center;gap:.7rem;min-height:44px}
+.sheet input[type=checkbox]{width:22px;height:22px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1rem + env(safe-area-inset-bottom));background:#0b1015;border:1px solid var(--line);padding:.6rem 1rem;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media(max-height:420px){.art svg{max-height:55dvh}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="row1"><a class="back" id="hdrBack" href="https://augustineiacopelli.github.io/appaday/">&larr; AppADay</a>
+ <div class="brand">Spotter <b>Quiz</b></div>
+ <button class="iconbtn" id="gear" aria-label="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+ <div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="tabLearn" data-t="learn">Learn</button>
+  <button class="tab" role="tab" id="tabQuiz" data-t="quiz">Quiz</button>
+  <button class="tab" role="tab" id="tabDrill" data-t="drill">Drill</button>
+  <button class="tab" role="tab" id="tabReview" data-t="review">Review</button>
+  <button class="tab" role="tab" id="tabSafety" data-t="safety">Safety</button>
+ </div>
+</div></header>
+<main><div class="wrap" id="view"></div></main>
+<footer><div class="wrap"><a id="ftBack" href="https://augustineiacopelli.github.io/appaday/">AppADay portfolio</a><span>Version 2026-12-17.1</span></div></footer>
+<div class="modal" id="settings" role="dialog" aria-modal="true" aria-labelledby="setTitle"><div class="sheet">
+ <h2 id="setTitle">Settings</h2>
+ <label class="row"><input type="checkbox" id="optChips"> Show danger chips</label>
+ <div id="resetBox" style="margin-top:.6rem"><button class="btn ghost" id="resetAsk">Reset progress</button>
+  <div id="resetConfirm" class="fb bad" style="display:none"><b>Erase all quiz progress?</b>Your accuracy and missed deck will be cleared. This cannot be undone.<div class="btnrow"><button class="btn" id="resetYes" style="background:var(--bad);border-color:var(--bad)">Yes, reset</button><button class="btn ghost" id="resetNo">Cancel</button></div></div></div>
+ <h3 style="margin-top:1rem;color:var(--amber);font-size:1.05rem">ABOUT</h3>
+ <p class="note">All illustrations and text are original. Your progress stays on this device. This app is a study aid and is not official storm spotter training.</p>
+ <div class="btnrow"><button class="btn" id="closeSet">Done</button></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<script id="SQ_CORE">
+var SQ=(function(){
+'use strict';
+var AR='<marker id="sqAr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E0A030"/></marker>';
+function arrow(d){return '<path d="'+d+'" fill="none" stroke="#E0A030" stroke-width="3" stroke-linecap="round" marker-end="url(#sqAr)"/>';}
+function scene(back,front){
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">'+
+  '<defs><linearGradient id="sqSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27313c"/><stop offset=".7" stop-color="#6d838c"/><stop offset="1" stop-color="#b6bfb4"/></linearGradient>'+
+  '<linearGradient id="sqRain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d4da" stop-opacity=".55"/><stop offset="1" stop-color="#c9d4da" stop-opacity=".15"/></linearGradient>'+
+  '<linearGradient id="sqHail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fbf6"/><stop offset="1" stop-color="#b9dcc6"/></linearGradient>'+AR+'</defs>'+
+  '<rect width="320" height="200" fill="url(#sqSky)"/>'+back+
+  '<rect y="150" width="320" height="50" fill="#35402f"/><polygon points="128,200 192,200 166,150 154,150" fill="#4b4e53"/>'+
+  '<path d="M0 148H320" stroke="#26301f" stroke-width="2"/>'+
+  '<g fill="#5b4a37"><rect x="18" y="136" width="4" height="14"/><rect x="48" y="138" width="4" height="12"/><rect x="78" y="140" width="3" height="10"/><rect x="262" y="138" width="4" height="12"/><rect x="292" y="136" width="4" height="14"/></g>'+
+  '<path d="M18 140H78M262 140H296" stroke="#5b4a37" stroke-width="1.5"/>'+(front||'')+'</svg>';
+}
+function rainBlock(x,w,y0){return '<rect x="'+x+'" y="'+y0+'" width="'+w+'" height="'+(150-y0)+'" fill="url(#sqRain)"/>';}
+var DARK='#262d36',MID='#3c4652',LIGHT='#aab6bc';
+function band(y1,y2,c){return '<path d="M0 '+y1+' Q80 '+(y1-9)+' 160 '+(y1+2)+' T320 '+(y1-2)+' L320 '+y2+' Q240 '+(y2+8)+' 160 '+y2+' T0 '+(y2-4)+'Z" fill="'+c+'"/>';}
+var FEATURES=[
+{id:'wall',name:'Wall cloud',danger:'high',lookalikes:['shelf','scud','rainfree','rfd'],
+ look:'A distinct, lowered block of cloud hanging under the storm base. It stays put for many minutes and often turns slowly.',
+ where:'Sits under the rain-free base, usually near the rear of the storm and away from the heaviest rain.',
+ why:'It marks the strong updraft where a tornado can form. A wall cloud that rotates tightly is one of the most important things to report.',
+ tip:'Watch it for several minutes: a wall cloud persists and rotates as one piece.',
+ svg:function(){return scene(band(40,88,DARK)+'<path d="M60 40Q160 -2 270 38Z" fill="'+MID+'"/>'+rainBlock(232,72,88)+'<path d="M118 88Q130 118 160 121Q192 118 204 88Z" fill="#1a1f26"/>'+arrow('M124 110Q160 134 198 110'));}},
+{id:'shelf',name:'Shelf cloud',danger:'watch',lookalikes:['roll','wall'],
+ look:'A long, wedge-shaped arc of cloud with a flat, layered underside, like a shelf stretched across the sky.',
+ where:'Rides along the leading edge of the storm, over the cool outflow wind that rushes out ahead of the rain.',
+ why:'It signals a strong gust front. Expect a sudden wind shift, a temperature drop and possibly damaging straight-line wind.',
+ tip:'Motion is horizontal and the cloud is wide, not tight: rising air at the front, no rotation.',
+ svg:function(){return scene('<path d="M0 18L320 8V60L0 70Z" fill="'+DARK+'"/><path d="M0 78Q90 50 190 63Q270 72 320 54L320 84Q250 102 160 93Q70 102 0 97Z" fill="#505d69"/><path d="M10 88Q90 80 160 84T310 78M20 94Q100 90 170 90T300 86" stroke="#8c9ba5" stroke-width="2" fill="none"/>'+arrow('M80 128V104')+arrow('M230 128V100'),'<path d="M30 126H70M60 134H110M210 124H260M240 132H290" stroke="#e5ecef" stroke-width="2" stroke-linecap="round" opacity=".7"/>');}},
+{id:'roll',name:'Roll cloud',danger:'low',lookalikes:['shelf'],
+ look:'A long, tube-shaped cloud that looks like a horizontal roll of cotton with clear sky showing above and below it.',
+ where:'Floats ahead of the storm, completely detached from the main cloud base.',
+ why:'It forms in the cool outflow air and is harmless by itself, but it tells you a gust front is moving your way.',
+ tip:'Look for light between the tube and the storm base: a roll cloud is not attached.',
+ svg:function(){return scene('<path d="M0 10L320 6V52L0 58Z" fill="'+DARK+'"/><ellipse cx="160" cy="96" rx="118" ry="16" fill="#5a6772"/><path d="M60 94Q160 80 262 94M70 102Q160 112 252 100" stroke="#8f9da6" stroke-width="2.5" fill="none"/><path d="M62 90Q90 86 120 91" stroke="#2f3943" stroke-width="3" fill="none"/>'+arrow('M268 80Q282 96 266 110'));}},
+{id:'scud',name:'Scud',danger:'low',lookalikes:['wall','funnel'],
+ look:'Small, ragged, shapeless scraps of cloud drifting below the base, often torn and changing from moment to moment.',
+ where:'Hangs in the inflow under the storm base, drifting with the wind, often near the updraft and the rain edge.',
+ why:'Scud is harmless but is often mistaken for a wall cloud or a funnel, which causes false reports.',
+ tip:'No persistence and no organized spin: scud tears apart or just drifts and rises quickly.',
+ svg:function(){return scene(band(34,70,DARK)+'<path d="M36 74l14 24 9-13 10 20 7-31z" fill="#56636e"/><path d="M130 70l10 20 8-9 9 19 9-30z" fill="#5f6c77"/><path d="M220 72l12 18 8-11 8 22 8-29z" fill="#56636e"/><path d="M92 86l8 12 6-6 6 12 4-18z" fill="#6c7a84"/>'+arrow('M70 120V96')+arrow('M165 118V94')+arrow('M255 120V94'));}},
+{id:'mammatus',name:'Mammatus',danger:'low',lookalikes:['overshoot'],
+ look:'A field of smooth, rounded pouches hanging down like bubbles from a flat cloud ceiling.',
+ where:'Hangs from the underside of the anvil, often well away from the rain, on the back or side of the storm.',
+ why:'It shows a mature or departing storm with a large anvil. It is not a sign of tornadoes.',
+ tip:'The pouches hang down from the anvil; nothing rises or rotates.',
+ svg:function(){var s='<rect x="0" y="12" width="320" height="30" fill="#4a525c"/>',i,cx;for(i=0;i<9;i++){cx=18+i*38;s+='<circle cx="'+cx+'" cy="'+(52+(i%2)*7)+'" r="19" fill="#6d7a86"/><circle cx="'+(cx-5)+'" cy="'+(48+(i%2)*7)+'" r="8" fill="#8996a1" opacity=".7"/>';}for(i=0;i<8;i++){cx=37+i*38;s+='<circle cx="'+cx+'" cy="'+(80+(i%2)*6)+'" r="13" fill="#5f6b77"/>';}return scene(s);}},
+{id:'funnel',name:'Funnel cloud',danger:'high',lookalikes:['scud','gustnado'],
+ look:'A narrow, smooth cone or rope of condensation reaching down from the cloud base without touching the ground.',
+ where:'Drops from a rotating wall cloud or base, often near the rain-free base.',
+ why:'It shows organized rotation. If the funnel reaches the ground it becomes a tornado. Report it right away.',
+ tip:'The cone is tied to the cloud above and spins: look for smooth, tapered edges.',
+ svg:function(){return scene(band(30,82,DARK)+'<path d="M112 80Q160 98 208 80L190 84Q170 92 166 110Q164 128 160 139Q156 128 154 112Q150 94 130 84Z" fill="#8a98a2"/><path d="M148 90Q160 96 172 90" stroke="#cdd7dc" stroke-width="2" fill="none"/>');}},
+{id:'rainfree',name:'Rain-free base',danger:'watch',lookalikes:['wall'],
+ look:'A smooth, flat, dark underside of the storm with no rain falling from it and a clear gap below.',
+ where:'Sits on the inflow side of the storm, next to but separate from the rain and hail core.',
+ why:'It is the updraft area. Tornadoes and wall clouds form here, so it is where spotters keep their eyes.',
+ tip:'Flat and featureless with no rain below it. Nothing hangs down yet.',
+ svg:function(){return scene('<path d="M30 68Q135 8 240 62Z" fill="'+MID+'"/><path d="M22 66L246 62L246 86L22 90Z" fill="#1a1f26"/>'+rainBlock(244,66,66)+'<path d="M250 70V150M262 70V150M274 70V150M286 70V150" stroke="#dfe7ea" stroke-width="1.5" opacity=".5"/>');}},
+{id:'overshoot',name:'Overshooting top',danger:'watch',lookalikes:['mammatus','anvil'],
+ look:'A small dome that bulges up above the flat top of the storm anvil, like a bubble breaking through a lid.',
+ where:'Sits on top of the anvil, directly above the strongest updraft.',
+ why:'It means the updraft is strong enough to punch into the stable layer above. The storm is intense and may be producing severe weather.',
+ tip:'It pokes up above the anvil; mammatus hang down below it.',
+ svg:function(){return scene('<path d="M112 150Q100 70 128 46Q150 34 160 38Q176 34 196 46Q222 70 210 150Z" fill="#aeb9bf"/><path d="M50 56Q160 40 292 56Q200 68 50 56Z" fill="#cfd7db"/><ellipse cx="160" cy="31" rx="24" ry="14" fill="#e6ecef"/><path d="M130 100Q132 70 150 56" stroke="#8b99a2" stroke-width="3" fill="none"/>');}},
+{id:'anvil',name:'Anvil',danger:'low',lookalikes:['overshoot','mammatus'],
+ look:'A flat, smooth, fan-shaped top that spreads out sideways from a tall tower like the head of a blacksmith hammer.',
+ where:'Caps the storm at the top and is blown out downwind by the high-altitude wind.',
+ why:'It shows how tall the storm has grown and which way the storm is steering. It is a distance clue, not a danger by itself.',
+ tip:'The wide flat top streams downwind. Long thin edges point the way the high wind blows.',
+ svg:function(){return scene('<path d="M100 150Q96 76 120 54Q140 44 152 50L300 44Q252 64 172 64Q168 104 166 150Z" fill="#b8c2c8"/><path d="M180 52H290M180 58H260" stroke="#e3e9ec" stroke-width="2.5" fill="none"/><path d="M300 52L316 52" stroke="#e3e9ec" stroke-width="2" fill="none"/>'+arrow('M196 36H266'));}},
+{id:'hail',name:'Hail shaft',danger:'high',lookalikes:['rainfree'],
+ look:'A bright white or greenish column of precipitation under the storm, with sharp, well-defined edges.',
+ where:'Falls from the core of the storm, often right next to the updraft area.',
+ why:'Hail one inch or larger is severe and worth reporting. The bright core means large, dense ice.',
+ tip:'Rain looks gray and fuzzy; a hail shaft is bright and sharp-edged.',
+ svg:function(){var s=band(34,84,DARK)+'<path d="M128 82L232 82L246 150L116 150Z" fill="url(#sqHail)"/><path d="M146 86L152 150M176 84L180 150M210 84L218 150" stroke="#ffffff" stroke-width="2" opacity=".6"/>',i;for(i=0;i<14;i++)s+='<circle cx="'+(135+i*8)+'" cy="'+(96+(i*17)%48)+'" r="2.2" fill="#fff"/>';return scene(s);}},
+{id:'rfd',name:'RFD clear slot',danger:'high',lookalikes:['wall','rainfree'],
+ look:'A curved notch of clearing sky or thinner cloud that wraps around the side of a wall cloud.',
+ where:'Wraps around the rotating wall cloud as dry air from the rear flank of the storm sinks and curls in.',
+ why:'The clear slot often appears just before a tornado forms and can mean the rotation is tightening.',
+ tip:'Look for the bright curved gap hugging the wall cloud, the sign of the rear flank downdraft.',
+ svg:function(){return scene(band(40,90,DARK)+'<path d="M90 120Q82 84 140 78Q190 74 226 104" stroke="#d4e5ec" stroke-width="12" fill="none" stroke-linecap="round" opacity=".85"/><path d="M118 90Q130 118 160 121Q192 118 204 90Z" fill="#1a1f26"/>'+arrow('M80 112Q76 80 118 74'));}},
+{id:'gustnado',name:'Gustnado',danger:'watch',lookalikes:['funnel','shelf'],
+ look:'A brief, narrow whirl of dust or debris on the ground that is not connected to a rotating cloud above it.',
+ where:'Forms right along the gust front under the leading edge of the storm, often beneath a shelf cloud.',
+ why:'It can cause local damage but is not a true tornado. Knowing the difference keeps reports accurate.',
+ tip:'A dusty whirl on the ground with nothing rotating above it: a gust front whirl, not a funnel.',
+ svg:function(){return scene('<path d="M0 22L320 12V60L0 74Z" fill="'+DARK+'"/><path d="M0 80Q90 56 190 66Q270 74 320 58L320 84Q250 98 160 92Q70 98 0 92Z" fill="#505d69"/>','<polygon points="148,150 172,150 166,106 154,106" fill="#b4a283" opacity=".85"/><ellipse cx="160" cy="148" rx="30" ry="7" fill="#9c8a6c" opacity=".8"/><path d="M150 138H172M152 126H170M153 114H168" stroke="#7f6f55" stroke-width="2"/>');}}
+];
+var NAMES={rainshaft:'Rain shaft'};
+var BYID={};FEATURES.forEach(function(f){BYID[f.id]=f;NAMES[f.id]=f.name;});
+var PAIRS=[
+{a:'wall',b:'shelf',tell:'A wall cloud is a lowered block under the rain-free base that often rotates; a shelf cloud is a wide wedge along the leading edge with horizontal motion and no rotation.'},
+{a:'wall',b:'scud',tell:'A wall cloud persists and turns as one organized mass; scud is ragged, short-lived and just drifts or rises.'},
+{a:'funnel',b:'scud',tell:'A funnel is a smooth, tapered cone that spins; scud is shapeless with no organized rotation.'},
+{a:'funnel',b:'gustnado',tell:'A funnel hangs from a rotating base above; a gustnado is a dusty whirl on the ground with nothing rotating overhead.'},
+{a:'shelf',b:'roll',tell:'A shelf cloud is attached to the storm base; a roll cloud is a separate tube with clear sky between it and the storm.'},
+{a:'rainfree',b:'wall',tell:'A rain-free base is a smooth, flat underside; a wall cloud is a distinct lowering that hangs below it.'},
+{a:'hail',b:'rainshaft',tell:'A hail shaft is bright white or greenish with sharp edges; a rain shaft is gray and soft-edged.'},
+{a:'mammatus',b:'overshoot',tell:'Mammatus are pouches hanging down under the anvil; an overshooting top is a dome bulging up above it.'}
+];
+function nameOf(id){return NAMES[id]||id;}
+function seededRng(seed){var a=(seed>>>0)||1;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+function shuffle(arr,rng){var a=arr.slice(),i,j,t;rng=rng||Math.random;for(i=a.length-1;i>0;i--){j=Math.floor(rng()*(i+1));t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function accuracy(stats,id){var s=stats&&stats[id];return s&&s.seen?s.right/s.seen:null;}
+function missRate(stats,id){var a=accuracy(stats,id);return a===null?0:1-a;}
+function pairsFor(id){return PAIRS.filter(function(p){return p.a===id||p.b===id;});}
+function pick(arr,rng){return arr[Math.floor(rng()*arr.length)];}
+function weightedSample(ids,k,stats,rng){
+  var pool=ids.slice(),out=[];
+  while(out.length<k&&pool.length){
+    var w=pool.map(function(id){return 1+2*missRate(stats,id);}),tot=0,i,r;
+    w.forEach(function(x){tot+=x;});r=rng()*tot;
+    for(i=0;i<pool.length;i++){r-=w[i];if(r<=0)break;}
+    if(i>=pool.length)i=pool.length-1;
+    out.push(pool.splice(i,1)[0]);
+  }
+  return out;
+}
+function distractors(f,n,rng){
+  var out=shuffle(f.lookalikes,rng).slice(0,n);
+  var rest=shuffle(FEATURES.map(function(x){return x.id;}).filter(function(id){return id!==f.id&&out.indexOf(id)<0;}),rng);
+  while(out.length<n)out.push(rest.shift());
+  return out;
+}
+function pairQ(f,rng){
+  var pr=pick(pairsFor(f.id),rng),other=pr.a===f.id?pr.b:pr.a;
+  return {type:'pair',target:f.id,svgOf:f.id,prompt:'Which one is this?',choices:shuffle([f.id,other],rng),answer:f.id,explain:pr.tell,tell:pr.tell};
+}
+function makeQ(f,type,rng){
+  if(type==='pair'&&pairsFor(f.id).length)return pairQ(f,rng);
+  var choices=shuffle([f.id].concat(distractors(f,3,rng)),rng);
+  if(type==='desc')return {type:'desc',target:f.id,text:f.look+' '+f.where,prompt:'Which feature matches this description?',choices:choices,answer:f.id,explain:f.name+': '+f.tip};
+  return {type:'pic',target:f.id,svgOf:f.id,prompt:'What feature is this?',choices:choices,answer:f.id,explain:f.name+': '+f.tip};
+}
+function makeRound(rng,mode,stats){
+  var ids=FEATURES.map(function(f){return f.id;}),qs=[],i;
+  if(mode==='drill'){
+    var opts=[];
+    PAIRS.forEach(function(p){[p.a,p.b].forEach(function(id){if(BYID[id])opts.push({id:id,pair:p});});});
+    var pool=shuffle(opts,rng);
+    var seen={},chosen=[];
+    while(chosen.length<10&&pool.length){
+      var tot=0,r,j;
+      pool.forEach(function(o){tot+=1+2*missRate(stats,o.id);});
+      r=rng()*tot;
+      for(j=0;j<pool.length;j++){r-=1+2*missRate(stats,pool[j].id);if(r<=0)break;}
+      if(j>=pool.length)j=pool.length-1;
+      chosen.push(pool.splice(j,1)[0]);
+    }
+    return chosen.map(function(o){
+      var other=o.pair.a===o.id?o.pair.b:o.pair.a;
+      return {type:'pair',target:o.id,svgOf:o.id,prompt:'Which one is this?',choices:shuffle([o.id,other],rng),answer:o.id,explain:o.pair.tell,tell:o.pair.tell};
+    });
+  }
+  var targets;
+  if(mode==='review'){targets=missedDeck(stats).slice(0,10);targets=shuffle(targets,rng);}
+  else targets=weightedSample(ids,10,stats,rng);
+  var types=['pic','desc','pair'];
+  for(i=0;i<targets.length;i++)qs.push(makeQ(BYID[targets[i]],pick(types,rng),rng));
+  return qs;
+}
+function score(answers){
+  var total=answers.length,correct=0;
+  answers.forEach(function(a){if(a&&typeof a==='object'?a.ok:a)correct++;});
+  return {correct:correct,total:total,pct:total?Math.round(100*correct/total):0};
+}
+function updateStats(stats,id,ok){
+  var o={},k,c;for(k in stats)o[k]=stats[k];
+  c=o[id]?{seen:o[id].seen,right:o[id].right,lastMiss:o[id].lastMiss||0,recent:(o[id].recent||[]).slice()}:{seen:0,right:0,lastMiss:0,recent:[]};
+  c.seen++;if(ok)c.right++;else c.lastMiss=c.seen;
+  c.recent.push(ok?1:0);if(c.recent.length>3)c.recent.shift();
+  o[id]=c;return o;
+}
+function missedDeck(stats){
+  var out=[];
+  Object.keys(stats||{}).forEach(function(id){
+    var s=stats[id];if(!BYID[id]||!s||!s.seen)return;
+    var rate=s.right/s.seen,recentMiss=(s.recent||[]).indexOf(0)>=0;
+    if(rate<0.8||recentMiss)out.push({id:id,rate:rate,last:s.lastMiss||0});
+  });
+  out.sort(function(a,b){return a.rate-b.rate||b.last-a.last;});
+  return out.map(function(x){return x.id;});
+}
+return {FEATURES:FEATURES,BYID:BYID,PAIRS:PAIRS,nameOf:nameOf,seededRng:seededRng,shuffle:shuffle,makeRound:makeRound,score:score,updateStats:updateStats,missedDeck:missedDeck,accuracy:accuracy,pairsFor:pairsFor};
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var KS='appaday.225.stats',KG='appaday.225.settings';
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var stats=load(KS,{}),settings=load(KG,{chips:true});
+if(typeof settings.chips!=='boolean')settings.chips=true;
+var qp=new URLSearchParams(location.search),seed=parseInt(qp.get('seed'),10)||Date.now(),roundN=0;
+var S={tab:'learn',detail:null},R=null;
+var $=function(id){return document.getElementById(id);};
+var DL={high:'High danger',watch:'Watch',low:'Low'};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function chip(f){return settings.chips?'<span class="chip '+f.danger+'">'+DL[f.danger]+'</span>':'';}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1800);}
+var MODE_TAB={mixed:'quiz',drill:'drill',review:'review'};
+function learn(){
+  if(S.detail){
+    var f=SQ.BYID[S.detail];
+    return '<div class="panel" id="detail"><button class="btn ghost" id="toAll">&larr; All features</button><div class="art" style="margin-top:.8rem">'+f.svg()+'</div><h2>'+esc(f.name)+'</h2>'+chip(f)+
+    '<h3>What you see</h3><p>'+esc(f.look)+'</p><h3>Where it sits</h3><p>'+esc(f.where)+'</p><h3>Why it matters</h3><p>'+esc(f.why)+'</p><h3>Spotter clue</h3><p>'+esc(f.tip)+'</p>'+
+    '<h3>Look-alikes</h3><div class="lks">'+f.lookalikes.map(function(id){return '<button class="lk" data-lk="'+id+'">'+esc(SQ.nameOf(id))+'</button>';}).join('')+'</div></div>';
+  }
+  return '<p class="note" style="margin:0 0 .7rem">Twelve storm features. Tap one to study it, then test yourself.</p><div class="grid">'+SQ.FEATURES.map(function(f){
+    return '<button class="card" data-id="'+f.id+'" aria-label="'+esc(f.name)+'"><div>'+f.svg()+'</div><div class="meta"><span class="nm">'+esc(f.name)+'</span>'+chip(f)+'</div></button>';}).join('')+'</div>';
+}
+function roundView(){
+  var q=R.qs[R.i],dots='',i;
+  if(R.done)return scoreView();
+  for(i=0;i<R.qs.length;i++){var a=R.answers[i];dots+='<span class="dot'+(a?(a.ok?' ok':' no'):(i===R.i?' cur':''))+'" data-d="'+i+'"></span>';}
+  var h='<div class="dots" aria-label="Question '+(R.i+1)+' of '+R.qs.length+'">'+dots+'</div><div class="note">Question '+(R.i+1)+' of '+R.qs.length+'</div>';
+  h+=q.svgOf?'<div class="art" style="margin-top:.4rem">'+SQ.BYID[q.svgOf].svg()+'</div>':'<div class="qtext" id="qtext">'+esc(q.text)+'</div>';
+  h+='<div class="q">'+esc(q.prompt)+'</div><div class="answers">';
+  q.choices.forEach(function(id){
+    var cls='ans';
+    if(R.picked){if(id===q.answer)cls+=' good';else if(id===R.picked)cls+=' bad';}
+    h+='<button class="'+cls+'" data-a="'+id+'"'+(R.picked?' disabled':'')+'>'+esc(SQ.nameOf(id))+'</button>';
+  });
+  h+='</div>';
+  if(R.picked){
+    var ok=R.picked===q.answer;
+    h+='<div class="fb '+(ok?'good':'bad')+'" id="fb"><b>'+(ok?'Correct':'Not quite. It is '+esc(SQ.nameOf(q.answer)))+'</b>'+(q.tell?'<span id="tell">The tell: '+esc(q.tell)+'</span>':esc(q.explain))+'</div>'+
+    '<div class="btnrow"><button class="btn" id="next">'+(R.i+1<R.qs.length?'Next':'See score')+'</button><button class="btn ghost" id="seeLib">See in library</button></div>';
+  }
+  return h;
+}
+function scoreView(){
+  var sc=SQ.score(R.answers),miss=R.answers.filter(function(a){return !a.ok;});
+  var h='<div class="panel"><h2>Round complete</h2><div class="big" id="score">'+sc.correct+' of '+sc.total+'</div><p class="note">'+sc.pct+' percent</p>';
+  if(miss.length)h+='<h3>Missed</h3><ul class="tight" id="missList">'+miss.map(function(a){return '<li>'+esc(SQ.nameOf(a.id))+'</li>';}).join('')+'</ul>';
+  else h+='<p>Perfect round. Sharp eyes.</p>';
+  h+='<div class="btnrow"><button class="btn" id="again">Again</button>'+(SQ.missedDeck(stats).length?'<button class="btn ghost" id="revMiss">Review misses</button>':'')+'</div></div>';
+  return h;
+}
+function startCard(mode){
+  var t={mixed:['Quiz','Ten mixed questions: name the storm feature from a picture or a description, or pick between two look-alikes.'],drill:['Look-alike drill','Ten two-choice questions on features that fool people. Each answer shows the tell that separates them.']}[mode];
+  return '<div class="panel"><h2>'+t[0]+'</h2><p>'+t[1]+'</p><div class="btnrow"><button class="btn" id="start" data-m="'+mode+'">Start</button></div></div>';
+}
+function reviewView(){
+  var deck=SQ.missedDeck(stats),h='<div class="panel"><h2>Review</h2>';
+  if(deck.length)h+='<p><b id="deckCount">'+deck.length+'</b> feature'+(deck.length>1?'s':'')+' in your missed deck: '+deck.map(function(id){return esc(SQ.nameOf(id));}).join(', ')+'.</p><div class="btnrow"><button class="btn" id="start" data-m="review">Start review</button></div>';
+  else h+='<p id="empty">Nothing to review yet</p><p class="note">Features you miss will collect here.</p>';
+  h+='</div><div class="panel"><h2>Accuracy</h2>';
+  var any=false;
+  SQ.FEATURES.forEach(function(f){var a=SQ.accuracy(stats,f.id);if(a===null)return;any=true;var p=Math.round(a*100);
+    h+='<div class="bar"><span class="lab">'+esc(f.name)+'</span><span class="tr"><span class="fill" style="display:block;width:'+p+'%"></span></span><span class="pc">'+p+'%</span></div>';});
+  if(!any)h+='<p class="note">Take a quiz to see your accuracy by feature.</p>';
+  return h+'</div>';
+}
+function safety(){
+  return '<div class="panel" id="safetyCard"><h2>Spotter safety card</h2>'+
+  '<h3>Report right away</h3><ul class="tight"><li>A tornado or a funnel cloud</li><li>A wall cloud that is rotating</li><li>Hail one inch (quarter size) or larger</li><li>Wind of 58 mph or more, or wind damage</li><li>Flooding</li><li>Any damage you see</li></ul>'+
+  '<h3>How to report</h3><p>Say what you saw, where it is (road and nearest town), when it happened, and which way it is moving.</p>'+
+  '<h3>Stay safe</h3><ul class="tight"><li>Never chase alone</li><li>Keep an escape route and watch behind you</li><li>Lightning is the most common danger. If you hear thunder, get inside</li><li>Never drive through water on a road</li></ul>'+
+  '<h3>Get trained</h3><p>Take official SKYWARN spotter training from your local National Weather Service office at weather.gov.</p>'+
+  '<p class="note" style="margin-top:.8rem">This app is a study aid, not official training.</p></div>';
+}
+function render(){
+  document.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===S.tab?'true':'false');});
+  var h;
+  if(S.tab==='learn')h=learn();
+  else if(S.tab==='safety')h=safety();
+  else{
+    var m=S.tab==='quiz'?'mixed':S.tab;
+    if(R&&R.mode===m)h=roundView();
+    else h=S.tab==='review'?reviewView():startCard(m);
+  }
+  $('view').innerHTML=h;
+}
+function go(t,keep){S.tab=t;if(!keep)S.detail=null;render();window.scrollTo(0,0);}
+function startRound(mode){
+  roundN++;
+  var qs=SQ.makeRound(SQ.seededRng(seed+roundN),mode,stats);
+  if(!qs.length){render();return;}
+  R={mode:mode,qs:qs,i:0,picked:null,answers:[],done:false};
+  go(MODE_TAB[mode]);
+}
+function answer(id){
+  var q=R.qs[R.i];if(R.picked)return;
+  R.picked=id;var ok=id===q.answer;
+  R.answers[R.i]={id:q.target,ok:ok};
+  stats=SQ.updateStats(stats,q.target,ok);save(KS,stats);render();
+  var n=$('next');if(n)n.focus();
+}
+$('view').addEventListener('click',function(e){
+  var t=e.target.closest('button');if(!t)return;
+  if(t.dataset.id){S.detail=t.dataset.id;render();window.scrollTo(0,0);}
+  else if(t.dataset.lk){S.detail=t.dataset.lk;render();window.scrollTo(0,0);}
+  else if(t.id==='toAll'){S.detail=null;render();}
+  else if(t.id==='start')startRound(t.dataset.m);
+  else if(t.dataset.a)answer(t.dataset.a);
+  else if(t.id==='next'){if(R.i+1<R.qs.length){R.i++;R.picked=null;}else R.done=true;render();window.scrollTo(0,0);}
+  else if(t.id==='seeLib'){S.detail=R.qs[R.i].target;S.tab='learn';render();window.scrollTo(0,0);}
+  else if(t.id==='again'){startRound(R.mode);}
+  else if(t.id==='revMiss'){startRound('review');}
+});
+document.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(b)go(b.dataset.t);});
+function openSet(){$('optChips').checked=settings.chips;$('resetConfirm').style.display='none';$('settings').classList.add('open');}
+function closeSet(){$('settings').classList.remove('open');}
+$('gear').onclick=openSet;$('closeSet').onclick=closeSet;
+$('settings').addEventListener('click',function(e){if(e.target===$('settings'))closeSet();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSet();});
+$('optChips').onchange=function(){settings.chips=this.checked;save(KG,settings);render();};
+$('resetAsk').onclick=function(){$('resetConfirm').style.display='block';};
+$('resetNo').onclick=function(){$('resetConfirm').style.display='none';};
+$('resetYes').onclick=function(){stats={};save(KS,stats);R=null;closeSet();render();toast('Progress reset');};
+render();
+})();
+</script>
+</body>
+</html>
